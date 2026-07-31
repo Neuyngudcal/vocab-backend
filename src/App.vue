@@ -1,32 +1,46 @@
 <template>
   <div class="app-container">
-    <header class="app-header">
-      <router-link to="/" class="brand-logo">
-        <span class="logo-icon">✨</span>
-        VocabBuilder
+    <header class="navbar" :class="{ 'navbar-light': $route.name !== 'Home' }">
+      <router-link to="/" class="logo font-anton">
+        Vocab
       </router-link>
-      <nav class="main-nav">
-        <router-link to="/words" class="nav-link">My Words</router-link>
-        <router-link to="/words/new" class="nav-link">Add New</router-link>
-        <router-link to="/words/test" class="nav-link highlight-link">Practice Test</router-link>
-      </nav>
+      
+      <div class="menu-container">
+        <button class="btn-icon" aria-label="Menu" @click.stop="isMenuOpen = !isMenuOpen">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="12" cy="5" r="1"></circle>
+            <circle cx="12" cy="19" r="1"></circle>
+          </svg>
+        </button>
+
+        <transition name="fade">
+          <div v-if="isMenuOpen" class="dropdown-menu">
+            <router-link to="/words" class="dropdown-item" @click="isMenuOpen = false">Word List</router-link>
+            <router-link to="/words/new" class="dropdown-item" @click="isMenuOpen = false">Add New Word</router-link>
+            <router-link to="/words/test" class="dropdown-item" @click="isMenuOpen = false">Practice Flashcards</router-link>
+          </div>
+        </transition>
+      </div>
     </header>
 
     <main class="main-content">
       <router-view />
     </main>
-    
-    <footer class="app-footer">
-      <router-link to="/qa" class="footer-link">Have a question? Contact us.</router-link>
-      <span class="footer-copy">© 2026 VocabBuilder App</span>
-    </footer>
   </div>
 </template>
 
-<script>
-export default {
-  name: 'App'
-}
-</script>
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue'
 
-<style src="./style.css"></style>
+const isMenuOpen = ref(false)
+
+const closeMenu = (e) => {
+  if (!e.target.closest('.menu-container')) {
+    isMenuOpen.value = false
+  }
+}
+
+onMounted(() => document.addEventListener('click', closeMenu))
+onUnmounted(() => document.removeEventListener('click', closeMenu))
+</script>

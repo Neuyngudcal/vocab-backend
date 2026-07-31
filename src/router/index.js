@@ -1,17 +1,19 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-import Words from './views/Words.vue'
-import Show from './views/Show.vue'
-import New from './views/New.vue'
-import Edit from './views/Edit.vue'
-import Test from './views/Test.vue'
+import Home from '../views/Home.vue'
+import Words from '../views/WordList.vue'
+import Show from '../views/WordDetail.vue'
+import New from '../views/AddWord.vue'
+// (Đã xóa WordEdit vì dùng Inline Edit)
+import Test from '../views/PracticeFlashcards.vue'
 
 const router = createRouter({
     history: createWebHistory(),
     routes:[
         {
             path:'/',
-            redirect:'/words',
+            name:'Home',
+            component: Home
         },
 
         {
@@ -32,17 +34,18 @@ const router = createRouter({
             component: Show
         },
 
-        {
-            path:'/words/edit/:id',
-            name:'Edit',
-            component: Edit
-        },
+
 
         {
             path:'/words/test',
             name:'Test',
             component: Test
         },
+        {
+            path:'/qa',
+            name:'QA',
+            component: () => import('../views/QA.vue')
+        }
     ]
 })
 
